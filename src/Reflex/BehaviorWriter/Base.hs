@@ -108,6 +108,10 @@ instance MonadReflexCreateTrigger t m => MonadReflexCreateTrigger t (BehaviorWri
 
 instance (Monad m, Monoid w, Reflex t) => BehaviorWriter t w (BehaviorWriterT t w m) where
   tellBehavior w = BehaviorWriterT $ modify (w :)
+  mapBehaviorWriter f a = do
+    (r, w) <- lift $ runBehaviorWriterT a
+    tellBehavior $ fmap f w
+    pure r
 
 instance MonadReader r m => MonadReader r (BehaviorWriterT t w m) where
   ask = lift ask

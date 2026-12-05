@@ -25,6 +25,7 @@ type MonadBehaviorWriter = BehaviorWriter
 -- and combines them monoidally to provide a 'Behavior' result.
 class (Monad m, Monoid w) => BehaviorWriter t w m | m -> t w where
   tellBehavior :: Behavior t w -> m ()
+  mapBehaviorWriter :: (w -> w) -> m a -> m a
 
 instance BehaviorWriter t w m => BehaviorWriter t w (ReaderT r m) where
   tellBehavior = lift . tellBehavior
