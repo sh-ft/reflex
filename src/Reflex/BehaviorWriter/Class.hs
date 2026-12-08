@@ -12,7 +12,7 @@ module Reflex.BehaviorWriter.Class
   , BehaviorWriter (..)
   ) where
 
-import Control.Monad.Reader (ReaderT, lift)
+import Control.Monad.Reader (ReaderT, lift, mapReaderT)
 
 import Reflex.Class (Behavior)
 
@@ -29,3 +29,4 @@ class (Monad m, Monoid w) => BehaviorWriter t w m | m -> t w where
 
 instance BehaviorWriter t w m => BehaviorWriter t w (ReaderT r m) where
   tellBehavior = lift . tellBehavior
+  mapBehaviorWriter = mapReaderT . mapBehaviorWriter
