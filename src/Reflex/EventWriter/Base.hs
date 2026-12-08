@@ -25,7 +25,7 @@ import Reflex.Adjustable.Class
 import Reflex.Class
 import Reflex.EventWriter.Class (EventWriter, tellEvent)
 import Reflex.DynamicWriter.Class (DynamicWriter, tellDyn)
-import Reflex.BehaviorWriter.Class (BehaviorWriter, tellBehavior, mapBehaviorWriter)
+import Reflex.BehaviorWriter.Class (BehaviorWriter, tellBehavior, withBehaviorWriter)
 import Reflex.Host.Class
 import Reflex.PerformEvent.Class
 import Reflex.PostBuild.Class
@@ -265,7 +265,7 @@ instance DynamicWriter t w m => DynamicWriter t w (EventWriterT t v m) where
 
 instance BehaviorWriter t w m => BehaviorWriter t w (EventWriterT t v m) where
   tellBehavior = lift . tellBehavior
-  mapBehaviorWriter f (EventWriterT a) = EventWriterT $ mapStateT (mapBehaviorWriter f) a
+  withBehaviorWriter f (EventWriterT a) = EventWriterT $ mapStateT (withBehaviorWriter f) a
 
 instance PrimMonad m => PrimMonad (EventWriterT t w m) where
   type PrimState (EventWriterT t w m) = PrimState m
